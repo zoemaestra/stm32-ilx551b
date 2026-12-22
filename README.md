@@ -8,7 +8,7 @@ It is able to run as a USB webcam this way without too much in the way of suppor
 To test it, flash firmware.bin and use waterfall.py.
 
 Other BOM items:
-ILX551B
-WeAct STM32G431CBU6 board
-DIP-22 socket (strongly recommend using a socket over soldering the ILX551B directly in, as the soldering heat can damage it)
-2 2x12 2.54mm header socket
+ - ILX551B
+ - WeAct STM32G431CBU6 board
+ - DIP-22 socket (strongly recommended, direct soldering ILX551B can damage it)
+ - 2 2x12 2.54mm header socket

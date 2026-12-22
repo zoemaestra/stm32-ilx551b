@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""ezqc waterfall viewer: live UVC line-scan modes (Y16 / GREY / YUYV, 2048x1 & 1024x512).
-
+"""
 Requires PyQt6 and numpy, plus:
     Linux: v4l2-ctl (v4l-utils) for live capture & exposure
     macOS: Xcode Command Line Tools (clang) to auto-build macos_uvc.c (CoreMediaIO + IOKit)
@@ -183,7 +182,7 @@ def cmap_table(name, invert=False):
 
 
 def find_device():
-    """Find the ezqc camera (V4L2 node on Linux, CoreMediaIO name on macOS)."""
+    """Find the camera (V4L2 node on Linux, CoreMediaIO name on macOS)."""
     if IS_MACOS:
         try:
             out = subprocess.check_output(
@@ -702,7 +701,7 @@ class Main(QtWidgets.QMainWindow):
         self.resize(1500, 860)
 
     def _update_title(self):
-        self.setWindowTitle(f"ezqc waterfall - {self.mode.label}")
+        self.setWindowTitle(f"ILX551B waterfall - {self.mode.label}")
 
     def _on_mode_box(self, idx: int):
         key = self.mode_box.itemData(idx)
@@ -963,7 +962,7 @@ class Main(QtWidgets.QMainWindow):
             self.record = None
             return
         ext = "y16" if self.mode.kind == "y16" else "y8"
-        name = datetime.datetime.now().strftime(f"ezqc_%Y%m%d_%H%M%S_{self.mode.key}.{ext}")
+        name = datetime.datetime.now().strftime(f"ilx551b_%Y%m%d_%H%M%S_{self.mode.key}.{ext}")
         self.record = open(name, "wb")
         self.recorded = 0
         fmt_desc = "u16le" if self.mode.kind == "y16" else "u8"
@@ -971,7 +970,7 @@ class Main(QtWidgets.QMainWindow):
             f"recording raw {self.mode.width} x {fmt_desc} lines to {name}", 4000)
 
     def snapshot(self):
-        stamp = datetime.datetime.now().strftime(f"ezqc_%Y%m%d_%H%M%S_{self.mode.key}")
+        stamp = datetime.datetime.now().strftime(f"ilx551b_%Y%m%d_%H%M%S_{self.mode.key}")
         rows = max(self.wf.filled, 1)
         data = self.wf.window()[:rows]
         scale = 8 if self.mode.kind == "y16" else 257
@@ -1045,7 +1044,7 @@ class Main(QtWidgets.QMainWindow):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--device", help="V4L2 node (Linux) or camera name (macOS) (default: find 'ezqc line scan')")
+    ap.add_argument("--device", help="V4L2 node (Linux) or camera name (macOS) (default: find 'line scan')")
     ap.add_argument("--mode", choices=list(MODE_BY_KEY), default="y16-2048",
                     help="camera capture / replay mode (default: y16-2048)")
     ap.add_argument("--file", help="replay a raw recording (u16le for y16, u8 for grey/yuyv)")

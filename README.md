@@ -1,5 +1,7 @@
 This is a PCB for a WeAct STM32G431CBU6 module to drive an ILX551B line scan camera sensor.
 
+https://imzoe.me/projects/linescancam/linescancam
+
 <img width="1550" height="2058" alt="image" src="https://github.com/user-attachments/assets/aaccb73d-a4e0-451a-9b7c-d64786379c4e" />
 
 
